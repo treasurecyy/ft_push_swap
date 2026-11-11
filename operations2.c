@@ -1,7 +1,4 @@
-#include "libft.h"
-
-void rotate(long *stack, int size);
-void reverse_rotate(long *stack, int size);
+#include "push_swap.h"
 
 void rr(long *stack_a, int size_a, long *stack_b, int size_b)
 {

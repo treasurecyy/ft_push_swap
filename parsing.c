@@ -1,30 +1,4 @@
-#include "libft.h"
-
-long ft_atoi_l(const char *nptr);
-int is_valid(long *stack_a, int argc, char **argv);
-void convert_to_num(long *stack_a, int argc, char **argv);
-int is_number(int argc, char **argv);
-int within_integer(long *stack, int size);
-int no_dup(long *stack, int size);
-
-int main(int argc, char **argv)
-{
-	int *stack_a;
-	int *stack_b;
-
-	stack_a = ft_calloc(argc - 1, sizeof(int));
-	stack_b = ft_calloc(argc - 1, sizeof(int));
-	if (!stack_a || !stack_b)
-	{
-		free(stack_a);
-		free(stack_b);
-		return (1);
-	}
-	if (is_valid(stack_a, argc, argv))
-		return (0);
-	else
-		write(2, "Error\n", 6);
-}
+#include "push_swap.h"
 
 int is_valid(long *stack_a, int argc, char **argv)
 {

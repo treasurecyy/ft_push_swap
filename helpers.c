@@ -1,4 +1,4 @@
-#include "libft.h"
+#include "push_swap.h"
 
 void swap(long *stack, int size)
 {
@@ -13,7 +13,7 @@ void swap(long *stack, int size)
 
 void push(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
-	if (size_b == 0)
+	if (*size_b == 0)
 		return;
 	*size_a += 1;
 	ft_memmove((stack_a + 1), stack_a, sizeof(long) * (*size_a - 1));
@@ -93,8 +93,8 @@ int is_sorted(long *stack, int size)
 	return (1);
 }
 
-int main(void)
+/*int main(void)
 {
 	long stack_a[] = {8, 3, 4};
 	ft_printf("%d", is_sorted(stack_a, 3));
-}
+}*/
