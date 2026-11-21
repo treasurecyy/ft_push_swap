@@ -25,7 +25,7 @@ void sort_3(long *stack_a, int size_a)
 			rra(stack_a, size_a);
 		else if (stack_a[0] > stack_a[1] && stack_a[1] < stack_a[2] && stack_a[0] > stack_a[2])
 			ra(stack_a, size_a);
-		else if (stack_a[0] > stack_a[1] && stack_a[1] > stack_a[2] && stack_a[0] < stack_a[2])
+		else if (stack_a[0] > stack_a[1] && stack_a[1] > stack_a[2] && stack_a[0] > stack_a[2])
 		{
 			sa(stack_a, size_a);
 			rra(stack_a, size_a);

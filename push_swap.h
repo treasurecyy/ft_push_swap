@@ -2,6 +2,7 @@
 #define PUSH_SWAP
 
 #include "libft.h"
+#include "ft_printf.h"
 
 void swap(long *stack, int size);
 
