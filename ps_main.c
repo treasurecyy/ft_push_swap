@@ -9,8 +9,8 @@ int main(int argc, char **argv)
 
 	size_a = argc - 1;
 	size_b = 0;
-	stack_a = ft_calloc(size_a, sizeof(long));
-	stack_b = ft_calloc(size_b, sizeof(long));
+	stack_a = ft_calloc(size_a + size_b, sizeof(long));
+	stack_b = ft_calloc(size_a + size_b, sizeof(long));
 	if (!stack_a || !stack_b)
 	{
 		free(stack_a);
@@ -21,6 +21,9 @@ int main(int argc, char **argv)
 		push_swap(stack_a, &size_a, stack_b, &size_b);
 	else
 		write(2, "Error\n", 6);
+	free(stack_a);
+	free(stack_b);
+	return (0);
 }
 
 void push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b)

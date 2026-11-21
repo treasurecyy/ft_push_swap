@@ -1,4 +1,7 @@
 #include "push_swap.h"
+#include <stdio.h>
+void rank_pa(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
+void rank_pb(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
 
 void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
@@ -15,7 +18,15 @@ void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 		rank_num_a = ft_calloc(total_size, sizeof(long));
 		rank_num_b = ft_calloc(total_size, sizeof(long));
 		fill_rank_num_a(rank_num_a, stack_a, total_size);
+		// int k = 0;
+		// ft_printf("rank\n");
+		// while (k < *size_a)
+		// {
+		// 	ft_printf("%d", rank_num_a[k]);
+		// 	k++;
+		// }
 		max_bits = get_max_bits(total_size - 1);
+		// ft_printf("\n max_bits: %d\n", max_bits);
 		j = 0;
 		while (j < max_bits)
 		{
@@ -23,6 +34,9 @@ void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 			while (i < total_size)
 			{
 				handle_top_num(rank_num_a, rank_num_b, stack_a, size_a, stack_b, size_b, j);
+				// printf("rank top = %ld, bit = %d\n",
+				// 	   rank_num_a[0],
+				// 	   (int)((rank_num_a[0] >> j) & 1));
 				i++;
 			}
 			put_b_back_a(rank_num_a, rank_num_b, stack_a, size_a, stack_b, size_b);
@@ -50,9 +64,8 @@ void put_b_back_a(long *rank_num_a, long *rank_num_b,
 {
 	while (*size_b > 0)
 	{
-		pa(rank_num_a, size_a, rank_num_b, size_b);
 		pa(stack_a, size_a, stack_b, size_b);
-		*size_b -= 1;
+		rank_pa(rank_num_a, size_a, rank_num_b, size_b);
 	}
 }
 
@@ -61,13 +74,13 @@ void handle_top_num(long *rank_num_a, long *rank_num_b,
 {
 	if (((rank_num_a[0] >> j) & 1) == 0)
 	{
-		pb(rank_num_a, size_a, rank_num_b, size_b);
 		pb(stack_a, size_a, stack_b, size_b);
+		rank_pb(rank_num_a, size_a, rank_num_b, size_b);
 	}
 	else
 	{
-		ra(rank_num_a, *size_a);
 		ra(stack_a, *size_a);
+		rotate(rank_num_a, *size_a);
 	}
 }
 
@@ -77,6 +90,7 @@ long get_rank(long c, long *stack, int size)
 	long rank;
 
 	i = 0;
+	rank = 0;
 	while (i < size)
 	{
 		if (stack[i] < c)

@@ -1,5 +1,5 @@
-#ifndef PUSH_SWAP
-#define PUSH_SWAP
+#ifndef PUSH_SWAP_H
+#define PUSH_SWAP_H
 
 #include "libft.h"
 #include "ft_printf.h"
@@ -73,5 +73,9 @@ int no_dup(long *stack, int size);
 long ft_atoi_l(const char *nptr);
 
 void push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b);
+
+void rank_pa(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
+
+void rank_pb(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
 
 #endif
