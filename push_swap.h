@@ -4,6 +4,21 @@
 #include "libft.h"
 #include "ft_printf.h"
 
+typedef enum e_strategy
+{
+	STRAT_NONE,
+	STRAT_SIMPLE,
+	STRAT_MEDIUM,
+	STRAT_COMPLEX,
+	STRAT_ADAPTIVE
+}	t_strategy;
+
+typedef struct s_config
+{
+	t_strategy	strategy;
+	int			bench;
+}	t_config;
+
 void swap(long *stack, int size);
 
 void push(long *stack_a, int *size_a, long *stack_b, int *size_b);
@@ -60,17 +75,9 @@ long get_rank(long c, long *stack, int size);
 
 int get_max_bits(int c);
 
-int is_valid(long *stack_a, int argc, char **argv);
+int parse_flags(int argc, char **argv, t_config *cfg);
 
-void convert_to_num(long *stack_a, int argc, char **argv);
-
-int is_number(int argc, char **argv);
-
-int within_integer(long *stack, int size);
-
-int no_dup(long *stack, int size);
-
-long ft_atoi_l(const char *nptr);
+int parse_numbers(long *stack, int count, char **args);
 
 void push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b);
 

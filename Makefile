@@ -14,6 +14,7 @@ SRCS = 	ft_calloc.c \
 		ps_operations.c \
 		ps_operations2.c \
 		ps_operations3.c \
+		ps_parse_flags.c \
 		ps_parsing.c \
 		ps_radix_sort.c \
 		ps_sort.c \

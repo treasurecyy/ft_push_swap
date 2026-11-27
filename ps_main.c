@@ -1,32 +1,50 @@
 #include "push_swap.h"
 
-int main(int argc, char **argv)
+static int	print_error(void)
 {
-	long *stack_a;
-	long *stack_b;
-	int size_a;
-	int size_b;
-
-	size_a = argc - 1;
-	size_b = 0;
-	stack_a = ft_calloc(size_a + size_b, sizeof(long));
-	stack_b = ft_calloc(size_a + size_b, sizeof(long));
-	if (!stack_a || !stack_b)
-	{
-		free(stack_a);
-		free(stack_b);
-		return (1);
-	}
-	if (is_valid(stack_a, argc, argv))
-		push_swap(stack_a, &size_a, stack_b, &size_b);
-	else
-		write(2, "Error\n", 6);
-	free(stack_a);
-	free(stack_b);
-	return (0);
+	write(2, "Error\n", 6);
+	return (1);
 }
 
-void push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b)
+static int	run_push_swap(int count, char **args, t_config *cfg)
+{
+	long	*stack_a;
+	long	*stack_b;
+	int		size_a;
+	int		size_b;
+	int		ret;
+
+	(void)cfg;
+	size_a = count;
+	size_b = 0;
+	stack_a = ft_calloc(count, sizeof(long));
+	stack_b = ft_calloc(count, sizeof(long));
+	ret = 0;
+	if (!stack_a || !stack_b)
+		ret = 1;
+	else if (parse_numbers(stack_a, count, args))
+		push_swap(stack_a, &size_a, stack_b, &size_b);
+	else
+		ret = print_error();
+	free(stack_a);
+	free(stack_b);
+	return (ret);
+}
+
+int	main(int argc, char **argv)
+{
+	t_config	cfg;
+	int			start;
+
+	start = parse_flags(argc, argv, &cfg);
+	if (start < 0)
+		return (print_error());
+	if (argc - start <= 0)
+		return (0);
+	return (run_push_swap(argc - start, argv + start, &cfg));
+}
+
+void	push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	if (*size_a == 2)
 		sort_2(stack_a, *size_a);

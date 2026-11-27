@@ -1,50 +1,51 @@
 #include "push_swap.h"
+#include <limits.h>
 
-int is_valid(long *stack_a, int argc, char **argv)
+static int	read_sign(const char *s, int *sign)
 {
-	if (is_number(argc, argv))
-	{
-		convert_to_num(stack_a, argc, argv);
-		if (within_integer(stack_a, argc - 1) && no_dup(stack_a, argc - 1))
-			return (1);
-		else
-			return (0);
-	}
-	else
+	*sign = 1;
+	if (s[0] == '-')
+		*sign = -1;
+	if (s[0] == '-' || s[0] == '+')
+		return (1);
+	return (0);
+}
+
+static int	str_to_int(const char *s, long *out)
+{
+	long	result;
+	int		sign;
+	int		i;
+
+	i = read_sign(s, &sign);
+	if (!s[i])
 		return (0);
-}
-
-void convert_to_num(long *stack_a, int argc, char **argv)
-{
-	int i;
-	int j;
-
-	i = 1;
-	j = 0;
-	while (i < argc)
+	result = 0;
+	while (s[i])
 	{
-		stack_a[j] = ft_atoi_l(argv[i]);
-		i++;
-		j++;
-	}
-}
-
-int is_number(int argc, char **argv)
-{
-	int i;
-	int j;
-
-	i = 1;
-	while (i < argc)
-	{
-		j = 0;
-		if (argv[i][0] == '-' || argv[i][0] == '+')
-			j++;
-		if (argv[i][j] == '\0')
+		if (!ft_isdigit(s[i]))
 			return (0);
-		while (argv[i][j])
+		result = result * 10 + (s[i] - '0');
+		if (result * sign > INT_MAX || result * sign < INT_MIN)
+			return (0);
+		i++;
+	}
+	*out = result * sign;
+	return (1);
+}
+
+static int	no_dup(long *stack, int size)
+{
+	int	i;
+	int	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
 		{
-			if (!ft_isdigit(argv[i][j]))
+			if (stack[i] == stack[j])
 				return (0);
 			j++;
 		}
@@ -53,55 +54,16 @@ int is_number(int argc, char **argv)
 	return (1);
 }
 
-int within_integer(long *stack, int size)
+int	parse_numbers(long *stack, int count, char **args)
 {
-	int i;
+	int	i;
 
 	i = 0;
-	while (i < size)
+	while (i < count)
 	{
-		if (stack[i] > 2147483647 || stack[i] < -2147483648)
+		if (!str_to_int(args[i], &stack[i]))
 			return (0);
 		i++;
 	}
-	return (1);
-}
-
-int no_dup(long *stack, int size)
-{
-	int i;
-	int j;
-
-	i = 0;
-	while (i < size)
-	{
-		j = i + 1;
-		while (j < size && stack[j] != stack[i])
-			j++;
-		if (j != size)
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
-long ft_atoi_l(const char *nptr)
-{
-	size_t i;
-	long sign = 1;
-	long result = 0;
-
-	i = 0;
-	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == 32)
-		i++;
-	if (nptr[i] == '-')
-		sign = -1;
-	if (nptr[i] == '-' || nptr[i] == '+')
-		i++;
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		result = result * 10 + nptr[i] - '0';
-		i++;
-	}
-	return (sign * result);
+	return (no_dup(stack, count));
 }

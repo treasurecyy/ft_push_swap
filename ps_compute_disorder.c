@@ -20,7 +20,7 @@ double compute_disorder(long *stack_a, int size_a)
 		}
 		i++;
 	}
-	return ((double)mistakes / total_pairs);
+	return ((double)(mistakes / total_pairs));
 }
 /*#include <stdio.h>
 int main(void)
