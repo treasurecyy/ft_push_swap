@@ -50,15 +50,7 @@ void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
 
 void fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size);
 
-void put_b_back_a(long *rank_num_a, long *rank_num_b,
-				  long *stack_a, int *size_a, long *stack_b, int *size_b);
-
-void handle_top_num(long *rank_num_a, long *rank_num_b,
-					long *stack_a, int *size_a, long *stack_b, int *size_b, int j);
-
 long get_rank(long c, long *stack, int size);
-
-int get_max_bits(int c);
 
 int is_valid(long *stack_a, int argc, char **argv);
 
@@ -77,5 +69,29 @@ void push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b);
 void rank_pa(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
 
 void rank_pb(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
+
+void selection_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
+
+int find_index_min(long *stack, int size);
+
+void rra_to_the_top(long *stack, int size, int index);
+
+void ra_to_the_top(long *stack, int size, int index);
+
+void pa_all_b(long *stack_a, int *size_a, long *stack_b, int *size_b);
+
+void chunk_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
+
+int get_chunk_size(int size);
+
+int find_index_max(long *stack, int size);
+
+void rrb_to_the_top(long *stack, int size, int index);
+
+void rb_to_the_top(long *stack, int size, int index);
+
+double compute_disorder(long *stack_a, int size_a);
+
+void adaptive_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
 
 #endif
