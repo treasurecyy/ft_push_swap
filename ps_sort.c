@@ -2,7 +2,7 @@
 
 /*2numbers*/
 
-void sort_2(long *stack_a, int size_a)
+void	sort_2(long *stack_a, int size_a)
 {
 	if (stack_a[0] > stack_a[1])
 		sa(stack_a, size_a);
@@ -10,7 +10,7 @@ void sort_2(long *stack_a, int size_a)
 
 /*3numbers*/
 
-void sort_3(long *stack_a, int size_a)
+void	sort_3(long *stack_a, int size_a)
 {
 	if (!is_sorted(stack_a, size_a))
 	{
@@ -35,7 +35,7 @@ void sort_3(long *stack_a, int size_a)
 
 /*4numbers*/
 
-void sort_4(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	sort_4(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	if (!is_sorted(stack_a, *size_a))
 	{
@@ -72,7 +72,7 @@ void sort_4(long *stack_a, int *size_a, long *stack_b, int *size_b)
 
 /*5numbers*/
 
-void sort_5(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	sort_5(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	if (!is_sorted(stack_a, *size_a))
 	{
@@ -115,9 +115,9 @@ void sort_5(long *stack_a, int *size_a, long *stack_b, int *size_b)
 	}
 }
 
-int is_smallest(int c, long *stack, int size)
+int	is_smallest(int c, long *stack, int size)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < size)

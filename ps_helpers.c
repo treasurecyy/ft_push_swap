@@ -1,20 +1,20 @@
 #include "push_swap.h"
 
-void swap(long *stack, int size)
+void	swap(long *stack, int size)
 {
-	long temp;
+	long	temp;
 
 	if (size == 0 || size == 1)
-		return;
+		return ;
 	temp = stack[0];
 	stack[0] = stack[1];
 	stack[1] = temp;
 }
 
-void push(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	push(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	if (*size_b == 0)
-		return;
+		return ;
 	*size_a += 1;
 	ft_memmove((stack_a + 1), stack_a, sizeof(long) * (*size_a - 1));
 	stack_a[0] = stack_b[0];
@@ -22,23 +22,23 @@ void push(long *stack_a, int *size_a, long *stack_b, int *size_b)
 	*size_b -= 1;
 }
 
-void rotate(long *stack, int size)
+void	rotate(long *stack, int size)
 {
-	int temp;
+	int	temp;
 
 	if (size < 2)
-		return;
+		return ;
 	temp = stack[0];
 	ft_memmove(stack, (stack + 1), sizeof(long) * (size - 1));
 	stack[size - 1] = temp;
 }
 
-void reverse_rotate(long *stack, int size)
+void	reverse_rotate(long *stack, int size)
 {
-	int temp;
+	int	temp;
 
 	if (size < 2)
-		return;
+		return ;
 	temp = stack[size - 1];
 	ft_memmove((stack + 1), stack, sizeof(long) * (size - 1));
 	stack[0] = temp;
@@ -75,10 +75,10 @@ void reverse_rotate(long *stack, int size)
 	return (0);
 }*/
 
-int is_sorted(long *stack, int size)
+int	is_sorted(long *stack, int size)
 {
-	int i;
-	int j;
+	int	i;
+	int	j;
 
 	i = 0;
 	while (i < size)

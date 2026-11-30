@@ -1,9 +1,9 @@
 #include "push_swap.h"
 
-long get_rank(long c, long *stack, int size)
+long	get_rank(long c, long *stack, int size)
 {
-	int i;
-	long rank;
+	int		i;
+	long	rank;
 
 	i = 0;
 	rank = 0;
@@ -16,9 +16,9 @@ long get_rank(long c, long *stack, int size)
 	return (rank);
 }
 
-void fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size)
+void	fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < total_size)

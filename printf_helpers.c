@@ -12,15 +12,15 @@
 
 #include "ft_printf.h"
 
-int ft_putchar(char c)
+int	ft_putchar(char c)
 {
 	write(1, &c, 1);
 	return (1);
 }
 
-int ft_putstr(char *str)
+int	ft_putstr(char *str)
 {
-	int n;
+	int	n;
 
 	n = 0;
 	if (!str)
@@ -36,11 +36,11 @@ int ft_putstr(char *str)
 	return (n);
 }
 
-int ft_putnbr(int nb)
+int	ft_putnbr(int nb)
 {
-	long m;
-	char c;
-	int count;
+	long	m;
+	char	c;
+	int		count;
 
 	m = nb;
 	count = 0;
@@ -63,10 +63,10 @@ int ft_putnbr(int nb)
 	return (count);
 }
 
-int ft_put_unsigned_int(unsigned int nb)
+int	ft_put_unsigned_int(unsigned int nb)
 {
-	char c;
-	int count;
+	char	c;
+	int		count;
 
 	count = 0;
 	if (nb <= 9)
@@ -83,7 +83,7 @@ int ft_put_unsigned_int(unsigned int nb)
 	return (count);
 }
 
-int ft_put_percentage(void)
+int	ft_put_percentage(void)
 {
 	write(1, "%", 1);
 	return (1);

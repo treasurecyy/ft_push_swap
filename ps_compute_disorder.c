@@ -1,11 +1,11 @@
 #include "push_swap.h"
 
-double compute_disorder(long *stack_a, int size_a)
+double	compute_disorder(long *stack_a, int size_a)
 {
-	int mistakes;
-	int total_pairs;
-	int i;
-	int j;
+	int	mistakes;
+	int	total_pairs;
+	int	i;
+	int	j;
 
 	mistakes = 0;
 	total_pairs = 0;

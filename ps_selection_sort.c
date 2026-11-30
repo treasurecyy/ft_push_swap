@@ -1,8 +1,8 @@
 #include "push_swap.h"
 
-void selection_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	selection_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
-	int index_min_num;
+	int	index_min_num;
 
 	while (*size_a > 0)
 	{
@@ -16,10 +16,10 @@ void selection_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 	pa_all_b(stack_a, size_a, stack_b, size_b);
 }
 
-int find_index_min(long *stack, int size)
+int	find_index_min(long *stack, int size)
 {
-	int i;
-	int index_min;
+	int	i;
+	int	index_min;
 
 	i = 1;
 	index_min = 0;
@@ -32,9 +32,9 @@ int find_index_min(long *stack, int size)
 	return (index_min);
 }
 
-void rra_to_the_top(long *stack, int size, int index)
+void	rra_to_the_top(long *stack, int size, int index)
 {
-	int count;
+	int	count;
 	count = size - index;
 	while (count > 0)
 	{
@@ -43,7 +43,7 @@ void rra_to_the_top(long *stack, int size, int index)
 	}
 }
 
-void ra_to_the_top(long *stack, int size, int index)
+void	ra_to_the_top(long *stack, int size, int index)
 {
 	while (index > 0)
 	{
@@ -52,7 +52,7 @@ void ra_to_the_top(long *stack, int size, int index)
 	}
 }
 
-void pa_all_b(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	pa_all_b(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	while (*size_b > 0)
 	{

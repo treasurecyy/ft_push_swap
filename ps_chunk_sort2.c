@@ -1,8 +1,8 @@
 #include "push_swap.h"
 
-int get_chunk_size(int size)
+int	get_chunk_size(int size)
 {
-	int chunk_size;
+	int	chunk_size;
 
 	chunk_size = 1;
 	while (chunk_size * chunk_size < size)
@@ -12,10 +12,10 @@ int get_chunk_size(int size)
 	return (chunk_size);
 }
 
-int find_index_max(long *stack, int size)
+int	find_index_max(long *stack, int size)
 {
-	int i;
-	int index_max;
+	int	i;
+	int	index_max;
 
 	i = 1;
 	index_max = 0;
@@ -28,9 +28,9 @@ int find_index_max(long *stack, int size)
 	return (index_max);
 }
 
-void rrb_to_the_top(long *stack, int size, int index)
+void	rrb_to_the_top(long *stack, int size, int index)
 {
-	int count;
+	int	count;
 	count = size - index;
 	while (count > 0)
 	{
@@ -39,7 +39,7 @@ void rrb_to_the_top(long *stack, int size, int index)
 	}
 }
 
-void rb_to_the_top(long *stack, int size, int index)
+void	rb_to_the_top(long *stack, int size, int index)
 {
 	while (index > 0)
 	{
