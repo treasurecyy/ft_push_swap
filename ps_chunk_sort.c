@@ -1,130 +1,81 @@
 #include "push_swap.h"
 
-static void put_a_to_b(long *stack_a, int *size_a,
-					   long *stack_b, int *size_b,
-					   int total_size,
-					   long *rank_num_a, long *rank_num_b);
-static int handle_top_num(long *rank_num_a, long *rank_num_b,
-						  long *stack_a, int *size_a,
-						  long *stack_b, int *size_b,
-						  int start, int end);
-static void put_b_back_a(long *rank_num_a, long *rank_num_b,
-						 long *stack_a, int *size_a,
-						 long *stack_b, int *size_b);
+static void	put_a_to_b(t_ctx *c);
+static void	push_chunk(t_ctx *c, int start, int end);
+static int	handle_top_num(t_ctx *c, int start, int end);
+static void	put_b_back_a(t_ctx *c);
 
-void chunk_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
+void	chunk_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
-	int total_size;
-	long *rank_num_a;
-	long *rank_num_b;
+	t_ctx	c;
 
-	total_size = *size_a;
-	if (!is_sorted(stack_a, *size_a))
-	{
-		rank_num_a = ft_calloc(total_size, sizeof(long));
-		rank_num_b = ft_calloc(total_size, sizeof(long));
-		fill_rank_num_a(rank_num_a, stack_a, total_size);
-		put_a_to_b(stack_a, size_a,
-				   stack_b, size_b,
-				   total_size,
-				   rank_num_a, rank_num_b);
-		put_b_back_a(rank_num_a, rank_num_b,
-					 stack_a, size_a,
-					 stack_b, size_b);
-		free(rank_num_a);
-		free(rank_num_b);
-	}
+	if (is_sorted(stack_a, *size_a))
+		return ;
+	c.a = stack_a;
+	c.b = stack_b;
+	c.size_a = size_a;
+	c.size_b = size_b;
+	if (!init_ranks(&c))
+		return ;
+	put_a_to_b(&c);
+	put_b_back_a(&c);
+	free_ranks(&c);
 }
 
-static void put_a_to_b(long *stack_a, int *size_a,
-					   long *stack_b, int *size_b,
-					   int total_size,
-					   long *rank_num_a, long *rank_num_b)
+static void	put_a_to_b(t_ctx *c)
 {
-	int i;
-	int chunk_size;
-	int chunk_num;
-	int start;
-	int end;
-	int target_count;
-	int pushed_count;
+	int	total;
+	int	chunk_size;
+	int	start;
+	int	end;
 
-	chunk_size = get_chunk_size(*size_a);
-	chunk_num = (*size_a + chunk_size - 1) / chunk_size;
-	i = 0;
-	while (i < chunk_num)
+	total = *c->size_a;
+	chunk_size = get_chunk_size(total);
+	start = 0;
+	while (start < total)
 	{
-		start = i * chunk_size;
 		end = start + chunk_size - 1;
-		if (end >= total_size)
-			end = total_size - 1;
-		target_count = end - start + 1;
-		pushed_count = 0;
-		while (pushed_count < target_count)
-		{
-			if (handle_top_num(rank_num_a, rank_num_b,
-							   stack_a, size_a,
-							   stack_b, size_b,
-							   start, end))
-				pushed_count++;
-		}
-		i++;
+		if (end >= total)
+			end = total - 1;
+		push_chunk(c, start, end);
+		start += chunk_size;
 	}
 }
 
-static int handle_top_num(long *rank_num_a, long *rank_num_b,
-						  long *stack_a, int *size_a,
-						  long *stack_b, int *size_b,
-						  int start, int end)
+static void	push_chunk(t_ctx *c, int start, int end)
 {
-	if (rank_num_a[0] >= start && rank_num_a[0] <= end)
+	int	pushed;
+
+	pushed = 0;
+	while (pushed < end - start + 1)
+		pushed += handle_top_num(c, start, end);
+}
+
+static int	handle_top_num(t_ctx *c, int start, int end)
+{
+	if (c->rank_a[0] >= start && c->rank_a[0] <= end)
 	{
-		pb(stack_a, size_a, stack_b, size_b);
-		rank_pb(rank_num_a, size_a, rank_num_b, size_b);
+		pb(c->a, c->size_a, c->b, c->size_b);
+		rank_pb(c->rank_a, c->size_a, c->rank_b, c->size_b);
 		return (1);
 	}
-	else
-	{
-		ra(stack_a, *size_a);
-		rotate(rank_num_a, *size_a);
-		return (0);
-	}
+	ra(c->a, *c->size_a);
+	rotate(c->rank_a, *c->size_a);
+	return (0);
 }
 
-static void put_b_back_a(long *rank_num_a, long *rank_num_b,
-						 long *stack_a, int *size_a,
-						 long *stack_b, int *size_b)
+static void	put_b_back_a(t_ctx *c)
 {
-	int index_max_num;
+	int	index_max_num;
 
-	while (*size_b > 0)
+	while (*c->size_b > 0)
 	{
-		index_max_num = find_index_max(stack_b, *size_b);
-		if (index_max_num > (*size_b / 2))
-			rrb_to_the_top(stack_b, *size_b, index_max_num);
+		index_max_num = find_index_max(c->b, *c->size_b);
+		if (index_max_num > (*c->size_b / 2))
+			rrb_to_the_top(c->b, *c->size_b, index_max_num);
 		else
-			rb_to_the_top(stack_b, *size_b, index_max_num);
-		pa(stack_a, size_a, stack_b, size_b);
-		rank_pa(rank_num_a, size_a, rank_num_b, size_b);
+			rb_to_the_top(c->b, *c->size_b, index_max_num);
+		pa(c->a, c->size_a, c->b, c->size_b);
+		rank_pa(c->rank_a, c->size_a, c->rank_b, c->size_b);
 	}
 }
-
-/*#include <stdio.h>
-int main(void)
-{
-	long stack_a[] = {5, 3, 2, 4, 1, 9};
-	int size_a = 6;
-	long stack_b[6];
-	int size_b = 0;
-	chunk_sort(stack_a, &size_a, stack_b, &size_b);
-
-	printf("\nsorted stack:\n");
-	int i = 0;
-	while (i < size_a)
-	{
-		printf("%ld", stack_a[i]);
-		i++;
-	}
-	printf("\n");
-	return 0;
-}*/

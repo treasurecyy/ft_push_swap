@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-static int	same_str(const char *a, const char *b)
+static int	strcmp(const char *a, const char *b)
 {
 	int	i;
 
@@ -20,18 +20,18 @@ static int	set_strategy(t_config *cfg, t_strategy strategy)
 
 static int	apply_flag(t_config *cfg, const char *arg)
 {
-	if (same_str(arg, "--bench"))
+	if (strcmp(arg, "--bench"))
 	{
 		cfg->bench = 1;
 		return (1);
 	}
-	if (same_str(arg, "--simple"))
+	if (strcmp(arg, "--simple"))
 		return (set_strategy(cfg, STRAT_SIMPLE));
-	if (same_str(arg, "--medium"))
+	if (strcmp(arg, "--medium"))
 		return (set_strategy(cfg, STRAT_MEDIUM));
-	if (same_str(arg, "--complex"))
+	if (strcmp(arg, "--complex"))
 		return (set_strategy(cfg, STRAT_COMPLEX));
-	if (same_str(arg, "--adaptive"))
+	if (strcmp(arg, "--adaptive"))
 		return (set_strategy(cfg, STRAT_ADAPTIVE));
 	return (0);
 }

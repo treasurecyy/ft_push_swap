@@ -27,3 +27,25 @@ void fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size)
 		i++;
 	}
 }
+
+int	init_ranks(t_ctx *c)
+{
+	int	n;
+
+	n = *c->size_a;
+	c->rank_a = ft_calloc(n, sizeof(long));
+	c->rank_b = ft_calloc(n, sizeof(long));
+	if (!c->rank_a || !c->rank_b)
+	{
+		free_ranks(c);
+		return (0);
+	}
+	fill_rank_num_a(c->rank_a, c->a, n);
+	return (1);
+}
+
+void	free_ranks(t_ctx *c)
+{
+	free(c->rank_a);
+	free(c->rank_b);
+}

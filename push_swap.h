@@ -19,6 +19,16 @@ typedef struct s_config
 	int			bench;
 }	t_config;
 
+typedef struct s_ctx
+{
+	long	*a;
+	long	*b;
+	int		*size_a;
+	int		*size_b;
+	long	*rank_a;
+	long	*rank_b;
+}	t_ctx;
+
 void swap(long *stack, int size);
 
 void push(long *stack_a, int *size_a, long *stack_b, int *size_b);
@@ -66,6 +76,10 @@ void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
 void fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size);
 
 long get_rank(long c, long *stack, int size);
+
+int init_ranks(t_ctx *c);
+
+void free_ranks(t_ctx *c);
 
 int parse_flags(int argc, char **argv, t_config *cfg);
 
