@@ -1,10 +1,5 @@
 #include "push_swap.h"
 
-int find_index_min(long *stack, int size);
-void rra_to_the_top(long *stack_a, int size_a, int index_min_num);
-void ra_to_the_top(long *stack_a, int size_a, int index_min_num);
-void pa_all_b(long *stack_a, int *size_a, long *stack_b, int *size_b);
-
 void selection_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	int index_min_num;
@@ -37,23 +32,23 @@ int find_index_min(long *stack, int size)
 	return (index_min);
 }
 
-void rra_to_the_top(long *stack_a, int size_a, int index_min_num)
+void rra_to_the_top(long *stack, int size, int index)
 {
 	int count;
-	count = size_a - index_min_num;
+	count = size - index;
 	while (count > 0)
 	{
-		rra(stack_a, size_a);
+		rra(stack, size);
 		count--;
 	}
 }
 
-void ra_to_the_top(long *stack_a, int size_a, int index_min_num)
+void ra_to_the_top(long *stack, int size, int index)
 {
-	while (index_min_num > 0)
+	while (index > 0)
 	{
-		ra(stack_a, size_a);
-		index_min_num--;
+		ra(stack, size);
+		index--;
 	}
 }
 
@@ -65,7 +60,7 @@ void pa_all_b(long *stack_a, int *size_a, long *stack_b, int *size_b)
 	}
 }
 
-#include <stdio.h>
+/*#include <stdio.h>
 int main(void)
 {
 	long stack_a[] = {5, 3, 2, 4, 1, 9};
@@ -83,4 +78,4 @@ int main(void)
 	}
 	printf("\n");
 	return 0;
-}
+}*/

@@ -1,7 +1,10 @@
 #include "push_swap.h"
-#include <stdio.h>
-void rank_pa(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
-void rank_pb(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
+
+static int get_max_bits(int c);
+static void handle_top_num(long *rank_num_a, long *rank_num_b,
+						   long *stack_a, int *size_a, long *stack_b, int *size_b, int j);
+static void put_b_back_a(long *rank_num_a, long *rank_num_b,
+						 long *stack_a, int *size_a, long *stack_b, int *size_b);
 
 void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
@@ -47,20 +50,8 @@ void radix_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 	}
 }
 
-void fill_rank_num_a(long *rank_num_a, long *stack_a, int total_size)
-{
-	int i;
-
-	i = 0;
-	while (i < total_size)
-	{
-		rank_num_a[i] = get_rank(stack_a[i], stack_a, total_size);
-		i++;
-	}
-}
-
-void put_b_back_a(long *rank_num_a, long *rank_num_b,
-				  long *stack_a, int *size_a, long *stack_b, int *size_b)
+static void put_b_back_a(long *rank_num_a, long *rank_num_b,
+						 long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	while (*size_b > 0)
 	{
@@ -69,8 +60,8 @@ void put_b_back_a(long *rank_num_a, long *rank_num_b,
 	}
 }
 
-void handle_top_num(long *rank_num_a, long *rank_num_b,
-					long *stack_a, int *size_a, long *stack_b, int *size_b, int j)
+static void handle_top_num(long *rank_num_a, long *rank_num_b,
+						   long *stack_a, int *size_a, long *stack_b, int *size_b, int j)
 {
 	if (((rank_num_a[0] >> j) & 1) == 0)
 	{
@@ -84,23 +75,7 @@ void handle_top_num(long *rank_num_a, long *rank_num_b,
 	}
 }
 
-long get_rank(long c, long *stack, int size)
-{
-	int i;
-	long rank;
-
-	i = 0;
-	rank = 0;
-	while (i < size)
-	{
-		if (stack[i] < c)
-			rank += 1;
-		i++;
-	}
-	return (rank);
-}
-
-int get_max_bits(int c)
+static int get_max_bits(int c)
 {
 	int bit;
 
@@ -113,13 +88,22 @@ int get_max_bits(int c)
 	return (bit);
 }
 
-/*int main(void)
+/*#include <stdio.h>
+int main(void)
 {
 	long stack_a[] = {5, 3, 2, 4, 1, 9};
 	int size_a = 6;
 	long stack_b[6];
 	int size_b = 0;
-	radix_sort(stack_a, &size_a, stack_b, &size_b);
+	selection_sort(stack_a, &size_a, stack_b, &size_b);
 
+	printf("\nsorted stack:\n");
+	int i = 0;
+	while (i < size_a)
+	{
+		printf("%ld", stack_a[i]);
+		i++;
+	}
+	printf("\n");
 	return 0;
 }*/
