@@ -19,6 +19,22 @@ typedef struct s_config
 	int			bench;
 }	t_config;
 
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
 typedef struct s_ctx
 {
 	long	*a;
@@ -114,5 +130,19 @@ void	rb_to_the_top(long *stack, int size, int index);
 double	compute_disorder(long *stack_a, int size_a);
 
 void	adaptive_sort(long *stack_a, int *size_a, long *stack_b, int *size_b);
+
+void	count_op(t_op op);
+
+int		*op_counts(void);
+
+int		total_ops(void);
+
+void	bench_str(const char *s);
+
+void	bench_num(long n);
+
+void	bench_disorder(double disorder);
+
+void	print_bench(t_config *cfg, double disorder);
 
 #endif

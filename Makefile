@@ -2,6 +2,7 @@ NAME = push_swap
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
+# TODO: add ps_adaptive.c once its compute_disorder call is fixed
 SRCS = 	ft_calloc.c \
 		ft_isdigit.c \
 		ft_memcpy.c \
@@ -9,7 +10,13 @@ SRCS = 	ft_calloc.c \
 		ft_printf.c \
 		printf_helpers.c \
 		printf_helpers2.c \
+		ps_bench.c \
+		ps_bench_utils.c \
+		ps_chunk_sort.c \
+		ps_chunk_sort2.c \
+		ps_compute_disorder.c \
 		ps_helpers.c \
+		ps_helpers2.c \
 		ps_main.c \
 		ps_operations.c \
 		ps_operations2.c \
@@ -17,7 +24,9 @@ SRCS = 	ft_calloc.c \
 		ps_parse_flags.c \
 		ps_parsing.c \
 		ps_radix_sort.c \
+		ps_selection_sort.c \
 		ps_sort.c \
+		ps_stats.c \
 		ft_bzero.c \
 		ft_memset.c
 

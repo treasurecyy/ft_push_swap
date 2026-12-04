@@ -3,12 +3,14 @@
 void	pa(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	push(stack_a, size_a, stack_b, size_b);
+	count_op(OP_PA);
 	ft_printf("pa\n");
 }
 
 void	pb(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	push(stack_b, size_b, stack_a, size_a);
+	count_op(OP_PB);
 	ft_printf("pb\n");
 }
 
