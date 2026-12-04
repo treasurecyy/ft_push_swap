@@ -101,7 +101,7 @@ int		parse_flags(int argc, char **argv, t_config *cfg);
 
 int		parse_numbers(long *stack, int count, char **args);
 
-void	push_swap(long *stack_a, int *size_a, long *stack_b, int *size_b);
+void	push_swap(t_ctx *c, t_strategy strategy);
 
 void	rank_pa(long *rank_num_a, int *size_a, long *rank_num_b, int *size_b);
 

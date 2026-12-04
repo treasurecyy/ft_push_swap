@@ -4,7 +4,7 @@ void	adaptive_sort(long *stack_a, int *size_a, long *stack_b, int *size_b)
 {
 	double	disorder;
 
-	disorder = compute_disorder(stack_a, size_a);
+	disorder = compute_disorder(stack_a, *size_a);
 	if (disorder < 0.2)
 		selection_sort(stack_a, size_a, stack_b, size_b);
 	else if (disorder < 0.5)

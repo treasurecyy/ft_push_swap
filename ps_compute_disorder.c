@@ -13,7 +13,7 @@ double	compute_disorder(long *stack_a, int size_a)
 	while (i < size_a - 1)
 	{
 		j = i + 1;
-		while (j < size_a - 1)
+		while (j < size_a)
 		{
 			total_pairs += 1;
 			if (stack_a[i] > stack_a[j])
@@ -22,7 +22,7 @@ double	compute_disorder(long *stack_a, int size_a)
 		}
 		i++;
 	}
-	return ((double)(mistakes / total_pairs));
+	return ((double)mistakes / total_pairs);
 }
 /*#include <stdio.h>
 int main(void)
